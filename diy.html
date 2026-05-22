@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIY</title>
+
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#e6b7db;
+  color:#2c2c2c;
+}
+
+img{
+  width:100%;
+  display:block;
+  object-fit:cover;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.container{
+  width:90%;
+  max-width:1250px;
+  margin:auto;
+}
+
+/* HEADER */
+header{
+  background:#f5efea;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+}
+
+nav{
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo{
+  font-size:34px;
+  color:#8c3d23;
+  font-family:'Cormorant Garamond', serif;
+  font-weight:700;
+}
+
+/* NAV LINKS */
+.nav-links{
+  display:flex;
+  gap:30px;
+  list-style:none;
+  font-size:15px;
+  color:#444;
+}
+
+.nav-links li{
+  position:relative;
+}
+
+.nav-links a{
+  color:inherit;
+}
+
+.active-link::after{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:2px;
+  background:#1f1f1f;
+  left:0;
+  bottom:-8px;
+}
+
+/* SEARCH BAR */
+.search-bar{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.search-bar input{
+  padding:8px 10px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  outline:none;
+  width:160px;
+}
+
+.search-bar button{
+  padding:8px 10px;
+  border:none;
+  background:#687436;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.search-bar button:hover{
+  background:#546027;
+}
+
+/* MENU ICON */
+.menu-icon{
+  font-size:28px;
+  cursor:pointer;
+  display:none;
+}
+
+/* MOBILE MENU */
+@media(max-width:768px){
+
+.nav-links{
+  position:absolute;
+  top:78px;
+  left:0;
+  right:0;
+  background:#f5efea;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  padding:20px 0;
+  display:none;
+}
+
+.nav-links.active{
+  display:flex;
+}
+
+.search-bar{
+  display:none;
+}
+
+.menu-icon{
+  display:block;
+}
+}
+/*  HERO  */
+
+.hero{
+    text-align:center;
+    padding:60px 0 70px;
+}
+
+.hero h1{
+    font-family:'Cormorant Garamond', serif;
+    font-size:78px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:900px;
+    margin:auto;
+    line-height:1.8;
+    font-size:28px;
+    color:#5b5b5b;
+}
+
+/*  WORKSHOP GRID  */
+
+.workshops{
+    padding-bottom:80px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:32px;
+}
+
+/*  BIG CARD */
+
+.big-card{
+    background:#eee4dd;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.big-image{
+    position:relative;
+}
+
+.big-image img{
+    width:100%;
+    height:430px;
+    object-fit:cover;
+    display:block;
+}
+
+.badge{
+    position:absolute;
+    top:22px;
+    left:22px;
+    background:#667334;
+    color:white;
+    font-size:14px;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.big-content{
+    padding:35px;
+}
+
+.big-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+
+.big-top h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:56px;
+}
+
+.price{
+    font-size:42px;
+    color:#944c2e;
+    font-family:'Cormorant Garamond', serif;
+}
+
+.big-content p{
+    font-size:22px;
+    line-height:1.8;
+    color:#5f5f5f;
+    margin-bottom:28px;
+}
+
+.meta{
+    display:flex;
+    gap:30px;
+    margin-bottom:35px;
+    color:#333;
+    font-size:18px;
+}
+
+.btn{
+    background:#667334;
+    color:white;
+    border:none;
+    padding:18px 42px;
+    border-radius:40px;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/*  SIDE CARD */
+
+.side-card{
+    background:#e9dfd8;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.side-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.side-content{
+    padding:30px;
+}
+
+.side-content h3{
+    font-family:'Cormorant Garamond', serif;
+    font-size:44px;
+    margin-bottom:10px;
+}
+
+.side-price{
+    color:#944c2e;
+    font-size:36px;
+    margin-bottom:20px;
+    font-family:'Cormorant Garamond', serif;
+}
+
+.side-content p{
+    color:#5f5f5f;
+    line-height:1.8;
+    font-size:20px;
+    margin-bottom:24px;
+}
+
+.side-meta{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:30px;
+    font-size:18px;
+}
+
+.outline-btn{
+    width:100%;
+    padding:18px;
+    border-radius:40px;
+    border:2px solid #667334;
+    background:transparent;
+    color:#667334;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/*  BOTTOM GRID  */
+
+.bottom-grid{
+    display:grid;
+    grid-template-columns:1fr 2.1fr;
+    gap:32px;
+    margin-top:45px;
+}
+
+.small-card{
+    background:#e9dfd8;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.small-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.small-content{
+    padding:28px;
+}
+
+.small-content h3{
+    font-family:'Cormorant Garamond', serif;
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.small-content p{
+    color:#5f5f5f;
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:24px;
+}
+
+.small-price{
+    font-family:'Cormorant Garamond', serif;
+    color:#944c2e;
+    font-size:34px;
+    margin-bottom:18px;
+}
+
+.big-horizontal{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    border-radius:12px;
+    overflow:hidden;
+    background:#f2ece8;
+}
+
+.big-horizontal img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.horizontal-content{
+    padding:45px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.label{
+    color:#944c2e;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.horizontal-content h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:58px;
+    line-height:1;
+    margin-bottom:22px;
+}
+
+.horizontal-content p{
+    color:#5f5f5f;
+    line-height:1.8;
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+.bottom-flex{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.date{
+    font-size:18px;
+    color:#444;
+    line-height:1.7;
+}
+
+.brown-btn{
+    background:#944c2e;
+    color:white;
+    border:none;
+    padding:18px 34px;
+    border-radius:40px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/*  NEWSLETTER  */
+
+.newsletter{
+    padding:70px 0;
+}
+
+.news-box{
+    background:#ddd4cd;
+    border-radius:16px;
+    padding:90px 20px;
+    text-align:center;
+}
+
+.news-box h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:62px;
+    margin-bottom:16px;
+}
+
+.news-box p{
+    color:#5f5f5f;
+    font-size:22px;
+    line-height:1.8;
+    max-width:800px;
+    margin:auto auto 35px;
+}
+
+.form{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.form input{
+    width:420px;
+    padding:20px;
+    border:none;
+    border-radius:40px;
+    font-size:18px;
+}
+
+.subscribe{
+    padding:20px 36px;
+    border:none;
+    border-radius:40px;
+    background:#666;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/*FOOTER */
+
+
+
+footer{
+  background:#efe6df;
+  padding:80px 0 30px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:70px;
+  margin-bottom:50px;
+}
+
+.footer-brand h3{
+  font-family:'Cormorant Garamond', serif;
+  color:#8c3d23;
+  font-size:34px;
+  margin-bottom:18px;
+  font-weight:700;
+}
+
+.footer-brand p{
+  line-height:1.9;
+  color:#5f5f5f;
+  margin-bottom:22px;
+}
+
+.socials{
+  display:flex;
+  gap:14px;
+  font-size:20px;
+}
+
+.footer-links h4{
+  margin-bottom:22px;
+  font-size:18px;
+  color:#2c2c2c;
+}
+
+.footer-links a{
+  display:block;
+  margin-bottom:14px;
+  color:#5f5f5f;
+  transition:0.3s;
+}
+
+.footer-links a:hover{
+  color:#8c3d23;
+  transform:translateX(4px);
+}
+
+.copyright{
+  text-align:center;
+  color:#8a8a8a;
+  border-top:1px solid rgba(0,0,0,0.08);
+  padding-top:24px;
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.footer-grid{
+  grid-template-columns:1fr;
+  gap:40px;
+}
+
+}
+
+
+
+@media(max-width:1200px){
+
+.grid,
+.bottom-grid,
+.big-horizontal{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:52px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.logo{
+    font-size:38px;
+}
+
+.nav-links{
+    display:none;
+}
+
+.big-top{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+}
+
+.meta{
+    flex-direction:column;
+}
+
+.bottom-flex{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+}
+
+.news-box h2{
+    font-size:42px;
+}
+
+.news-box p{
+    font-size:18px;
+}
+
+.form input{
+    width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!--  NAVBAR  -->
+
+<header>
+<div class="container">
+<nav>
+
+  <div class="logo">Crafted Charm</div>
+
+  <!-- NAV LINKS -->
+  <ul class="nav-links" id="navLinks">
+    <li ><a href="index.html">Home</a></li>
+    <li ><a href="shop.html">Shop All</a></li>
+    <li><a href="story.html">Our Story</a></li>
+    <li class="active-link"><a href="diy.html">DIY Workshops</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <!-- SEARCH BAR -->
+  <form class="search-bar">
+    <input type="text" placeholder="Search crafts...">
+    <button>Search</button>
+  </form>
+
+  <!-- MENU ICON -->
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+</nav>
+</div>
+</header>
+
+
+
+<!-- HERO  -->
+
+<section class="hero">
+
+<div class="container">
+
+<h1>Craft With Yarn and Heart</h1>
+
+<p>
+ Discover the calming art of knitting through our guided studio sessions. Slow down, create warmth, and 
+ learn timeless textile skills.   
+</p>
+
+</div>
+
+</section>
+
+<!--WORKSHOPS-->
+
+<section class="workshops">
+
+<div class="container">
+
+<div class="grid">
+
+<!-- BIG CARD -->
+
+<div class="big-card">
+
+<div class="big-image">
+<img src="knit4.avif">
+<div class="badge">MOST POPULAR</div>
+</div>
+
+<div class="big-content">
+
+<div class="big-top">
+<h2>Crochet for Beginners</h2>
+<div class="price">Nu.1100</div>
+</div>
+
+<p>
+Learn essential knitting techniques including casting on, knit and purl stitches. Create your first handmade
+ knitted coaster using soft organic yarn.
+</p>
+
+<div class="meta">
+<div>🗓 June 14th, 2024</div>
+<div>🕒 10:00 AM — 2:00 PM</div>
+</div>
+
+<button class="btn">Book Now</button>
+
+</div>
+
+</div>
+
+<!-- SIDE CARD -->
+
+<div class="side-card">
+
+<img src="knit6.jpg">
+
+<div class="side-content">
+
+<h3>Knitted Home Accessories</h3>
+
+<div class="side-price">Nu.700</div>
+
+<p>
+Create cozy knitted decor pieces such as cushion covers and mini throws using soft wool blends.
+</p>
+
+<div class="side-meta">
+<div>🗓 June 18th, 2026</div>
+<div>👥 4 Spots Left</div>
+</div>
+
+<button class="outline-btn">Book Now</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BOTTOM GRID -->
+
+<div class="bottom-grid">
+
+<!-- SMALL CARD -->
+
+<div class="small-card">
+
+<img src="knit7.avif">
+
+<div class="small-content">
+
+<h3>Advanced Knitting Textures</h3>
+
+<div class="small-price">Nu.750</div>
+
+<p>
+Explore textured knitting patterns like cables, ribbing, and lace to create elegant handmade pieces.
+
+</p>
+
+<div class="side-meta">
+<div>🗓 June 22nd, 2026</div>
+<div>🧵 All Materials Provided</div>
+</div>
+
+<button class="outline-btn">Book Now</button>
+
+</div>
+
+</div>
+
+<!-- LARGE HORIZONTAL -->
+
+<div class="big-horizontal">
+
+<img src="knit8.webp">
+
+<div class="horizontal-content">
+
+<div class="label">Seasonal Workshop</div>
+
+<h2>Winter Knitting Retreat</h2>
+
+<p>
+A relaxing full-day experience focused on creating warm winter garments using traditional knitting techniques.
+</p>
+
+<div class="bottom-flex">
+
+<div>
+<div class="small-price">Nu.1450</div>
+<div class="date">June 21st • Full Day</div>
+</div>
+
+<button class="brown-btn">Book Now</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--  NEWSLETTER  -->
+
+<section class="newsletter">
+
+<div class="container">
+
+<div class="news-box">
+
+<h2>Never Miss a Stitch</h2>
+
+<p>
+Bringing artisanal knitting and cozy handmade textures into every home since 2020.
+
+</p>
+
+<div class="form">
+<input type="email" placeholder="Your email address">
+<button class="subscribe">Subscribe</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<!-- BRAND -->
+
+<div class="footer-brand">
+
+<h3>Crafted Charm</h3>
+
+<p>
+Bringing artisanal beauty and cozy textures into every home since 2020.
+Hand-stitched with love.
+</p>
+
+
+
+</div>
+
+<!-- SHOP LINKS -->
+
+<div class="footer-links">
+
+<h4>Shop</h4>
+
+<a href="#">Sweaters</a>
+<a href="#">Scarves</a>
+<a href="#">Blankets</a>
+<a href="#">Plushies</a>
+<a href="#">Accessories</a>
+
+</div>
+
+<!-- SUPPORT LINKS -->
+
+<div class="footer-links">
+
+<h4>Customer Care</h4>
+
+<a href="#">Shipping & Returns</a>
+<a href="#">FAQ</a>
+<a href="#">Wholesale</a>
+<a href="#">Privacy Policy</a>
+
+</div>
+
+</div>
+
+<div class="copyright">
+© 2024 Crafted Charm. Hand-stitched with love.
+</div>
+
+</div>
+
+</footer>
+
+<script>
+function toggleMenu() {
+  const nav = document.getElementById("navLinks");
+  nav.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

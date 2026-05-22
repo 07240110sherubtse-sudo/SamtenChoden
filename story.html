@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crafted Charm</title>
+
+
+  <style>
+    *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#e6b7db;
+  color:#2c2c2c;
+}
+
+img{
+  width:100%;
+  display:block;
+  object-fit:cover;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.container{
+  width:90%;
+  max-width:1250px;
+  margin:auto;
+}
+
+/* HEADER */
+header{
+  background:#f5efea;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+}
+
+nav{
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo{
+  font-size:34px;
+  color:#8c3d23;
+  font-family:'Cormorant Garamond', serif;
+  font-weight:700;
+}
+
+/* NAV LINKS */
+.nav-links{
+  display:flex;
+  gap:30px;
+  list-style:none;
+  font-size:15px;
+  color:#444;
+}
+
+.nav-links li{
+  position:relative;
+}
+
+.nav-links a{
+  color:inherit;
+}
+
+.active-link::after{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:2px;
+  background:#1f1f1f;
+  left:0;
+  bottom:-8px;
+}
+
+/* SEARCH BAR */
+.search-bar{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.search-bar input{
+  padding:8px 10px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  outline:none;
+  width:160px;
+}
+
+.search-bar button{
+  padding:8px 10px;
+  border:none;
+  background:#687436;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.search-bar button:hover{
+  background:#546027;
+}
+
+/* MENU ICON */
+.menu-icon{
+  font-size:28px;
+  cursor:pointer;
+  display:none;
+}
+
+/* MOBILE MENU */
+@media(max-width:768px){
+
+.nav-links{
+  position:absolute;
+  top:78px;
+  left:0;
+  right:0;
+  background:#f5efea;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  padding:20px 0;
+  display:none;
+}
+
+.nav-links.active{
+  display:flex;
+}
+
+.search-bar{
+  display:none;
+}
+
+.menu-icon{
+  display:block;
+}
+}
+    /* HERO */
+
+    .hero{
+      position:relative;
+      height:700px;
+      background:url('1.avif') center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      padding-left:8%;
+    }
+
+    .hero-overlay{
+      background:rgba(255,255,255,0.86);
+      padding:55px;
+      max-width:520px;
+    }
+
+    .hero-overlay h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:58px;
+      line-height:1.05;
+      margin-bottom:25px;
+      font-weight:600;
+    }
+
+    .hero-overlay p{
+      color:#555;
+      font-size:16px;
+    }
+
+    /* SECTION */
+
+    section{
+      padding:90px 0;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      gap:70px;
+      align-items:center;
+    }
+
+    .section-tag{
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-size:11px;
+      color:#8c7d72;
+      margin-bottom:18px;
+    }
+
+    .section-title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:52px;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:600;
+    }
+
+    .section-text{
+      color:#5f5f5f;
+      font-size:16px;
+      margin-bottom:20px;
+    }
+
+    .big-image{
+      border-radius:8px;
+      overflow:hidden;
+    }
+
+    .small-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+      margin-top:20px;
+    }
+
+    .small-grid img{
+      height:240px;
+      border-radius:8px;
+    }
+
+    .badge-wrap{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:25px;
+    }
+
+    .badge{
+      border:1px solid #ddd1c5;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:12px;
+      color:#7a6c61;
+      background:#faf6f2;
+    }
+
+    /* QUOTE SECTION */
+
+    .quote-section{
+      background:#efe7e0;
+      text-align:center;
+      padding:110px 20px;
+    }
+
+    .heart{
+      font-size:24px;
+      color:#8d5138;
+      margin-bottom:25px;
+    }
+
+    .quote-section h2{
+      font-family:'Cormorant Garamond',serif;
+      font-size:54px;
+      max-width:900px;
+      margin:auto;
+      line-height:1.2;
+      font-weight:600;
+    }
+
+    .quote-section p{
+      margin-top:28px;
+      color:#777;
+      font-style:italic;
+    }
+
+    /* MAKERS */
+
+    .makers img{
+      border-radius:8px;
+      height:520px;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:25px;
+      background:#58642f;
+      color:white;
+      padding:14px 28px;
+      border-radius:4px;
+      font-size:14px;
+      letter-spacing:1px;
+    }
+
+    /* FAQ */
+
+    .faq-section{
+      background:#efe7e0;
+      margin-bottom: 80px;
+    }
+
+    .faq-title{
+      text-align:center;
+      font-family:'Cormorant Garamond',serif;
+      font-size:48px;
+      margin-bottom:50px;
+    }
+
+    .faq{
+      max-width:850px;
+      margin:auto;
+    }
+
+    details{
+      background:white;
+      margin-bottom:16px;
+      border-radius:6px;
+      padding:22px 24px;
+      cursor:pointer;
+    }
+
+    summary{
+      list-style:none;
+      font-weight:500;
+      position:relative;
+    }
+
+    summary::after{
+      content:"+";
+      position:absolute;
+      right:0;
+      top:0;
+      font-size:20px;
+    }
+
+    details[open] summary::after{
+      content:"−";
+    }
+
+    details p{
+      margin-top:18px;
+      color:#666;
+    }
+
+    /* FOOTER */
+
+    footer{
+  background:#efe6df;
+  padding:80px 0 30px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:70px;
+  margin-bottom:50px;
+}
+
+.footer-brand h3{
+  font-family:'Cormorant Garamond', serif;
+  color:#8c3d23;
+  font-size:34px;
+  margin-bottom:18px;
+}
+
+.footer-brand p{
+  line-height:1.9;
+  color:#5f5f5f;
+  margin-bottom:22px;
+}
+
+.socials{
+  display:flex;
+  gap:14px;
+  font-size:20px;
+}
+
+.footer-links h4{
+  margin-bottom:22px;
+  font-size:18px;
+}
+
+.footer-links a{
+  display:block;
+  margin-bottom:14px;
+  color:#5f5f5f;
+}
+
+.copyright{
+  text-align:center;
+  color:#8a8a8a;
+  border-top:1px solid rgba(0,0,0,0.08);
+  padding-top:24px;
+  font-size:14px;
+}
+
+    @media(max-width:900px){
+
+      .hero{
+        height:600px;
+        padding:40px;
+      }
+
+      .hero-overlay h1{
+        font-size:44px;
+      }
+
+      .grid-2{
+        grid-template-columns:1fr;
+      }
+
+      .section-title,
+      .quote-section h2,
+      .faq-title{
+        font-size:40px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .makers img{
+        height:auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  
+  <header>
+<div class="container">
+<nav>
+
+  <div class="logo">Crafted Charm</div>
+
+  <!-- NAV LINKS -->
+  <ul class="nav-links" id="navLinks">
+    <li ><a href="index.html">Home</a></li>
+    <li ><a href="shop.html">Shop All</a></li>
+    <li class="active-link"><a href="story.html">Our Story</a></li>
+    <li><a href="diy.html">DIY Workshops</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <!-- SEARCH BAR -->
+  <form class="search-bar">
+    <input type="text" placeholder="Search crafts...">
+    <button>Search</button>
+  </form>
+
+  <!-- MENU ICON -->
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+</nav>
+</div>
+</header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>Built by Hand, Inspired by Heart.</h1>
+
+      <p>
+        Crafted Charm is more than a boutique; it's a celebration
+        of the slow fashion movement and the quiet beauty of
+        intentional creation.
+      </p>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section>
+    <div class="container">
+
+      <div class="grid-2">
+
+        <div>
+          <div class="big-image">
+            <img src="pic4.avif">
+          </div>
+
+          <div class="small-grid">
+            <img src="pic5.avif" alt="">
+            <img src="pic6.jpg">
+          </div>
+        </div>
+
+        <div>
+          <div class="section-tag">Our Philosophy</div>
+
+          <h2 class="section-title">
+            The Soul of Slow Fashion
+          </h2>
+
+          <p class="section-text">
+            In a world that moves too quickly, Crafted Charm embraces the slow and soothing rhythm of knitting, where 
+            every loop and stitch becomes a moment of calm, patience, and creativity. Each piece is thoughtfully formed, 
+            stitch by stitch, allowing time and care to shape its quiet beauty.
+        </p>
+        
+        <p class="section-text">
+            Our creations are born from a love for natural textures and timeless craftsmanship. Using soft, 
+            sustainable yarns and traditional knitting techniques, we create pieces that feel as comforting as they 
+            look made to be lived in, loved, and cherished over time.
+        </p>
+        
+        <p class="section-text">
+            We believe knitted pieces carry more than warmth they carry stories. Each item reflects peaceful hours 
+            spent in creation, where simplicity meets artistry, and every thread holds a touch of human warmth that no 
+            machine can replicate.
+        </p>
+
+          <br>
+
+          <div class="section-tag">The Materials</div>
+
+          <h2 class="section-title" style="font-size:42px;">
+            Responsibly Sourced,
+            Naturally Beautiful
+          </h2>
+
+          <p class="section-text">
+            From 100% organic cotton to hand-dyed wools from
+            family-owned farms, our materials are selected for
+            their tactile quality and environmental integrity.
+          </p>
+
+          <div class="badge-wrap">
+            <div class="badge">100% ORGANIC</div>
+            <div class="badge">HAND-DYED</div>
+            <div class="badge">PLASTIC-FREE</div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+
+    <div class="heart">♡</div>
+
+    <h2>
+      Our promise is simple:
+      To bring the warmth of handmade art
+      into your everyday ritual.
+    </h2>
+
+    <p>
+      “We don't just make goods; we weave connections.”
+    </p>
+
+  </section>
+
+  <!-- MAKERS -->
+  <section class="makers">
+    <div class="container">
+
+      <div class="grid-2">
+
+        <div>
+          <img src="me.jpeg" alt="maker">
+        </div>
+
+        <div>
+          <h2 class="section-title">
+            The Hands Behind the Charm
+          </h2>
+
+          <p class="section-text">
+            Crafted Charm is a handmade knitting studio dedicated to creating warm, timeless pieces through the 
+            art of slow fashion. Every stitch is carefully shaped using soft, natural yarns, turning simple materials 
+            into cozy essentials inspired by nature, comfort, and everyday beauty.
+          </p>
+
+          <p class="section-text">
+            Founded by Ms.Samten, Crafted Charm began as a personal passion for knitting and mindful creation.
+             What started in a small, quiet space has grown into a studio where every piece is still thoughtfully made
+              by hand, reflecting her belief that true beauty lies in patience, simplicity, and the human touch behind 
+              every creation.
+
+          </p>
+
+          <a href="#" class="btn">MEET THE MAKERS</a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+
+      <h2 class="faq-title">Frequently Asked Questions</h2>
+
+      <div class="faq">
+
+        <details open>
+          <summary>What materials do you use?</summary>
+
+          <p>
+            We exclusively use natural, sustainable fibers.
+            This includes GOTS-certified organic cotton,
+            RWS-certified wool from family-owned farms,
+            and high-quality linen.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I care for my crochet?</summary>
+
+          <p>
+            Hand wash gently in cold water and lay flat to dry.
+            Avoid harsh detergents and direct sunlight.
+          </p>
+        </details>
+
+        <details>
+          <summary>Do you offer custom designs?</summary>
+
+          <p>
+            Yes! We accept selected custom orders depending
+            on the complexity and timeline of the request.
+          </p>
+        </details>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-brand">
+
+<h3>Crafted Charm</h3>
+
+<p>
+Bringing artisanal beauty and cozy textures into every home since 2020.
+Hand-stitched with love.
+</p>
+
+
+
+</div>
+
+<div class="footer-links">
+
+<h4>Shop</h4>
+
+<a href="#">Sweaters</a>
+<a href="#">Scarves</a>
+<a href="#">Blankets</a>
+<a href="#">Plushies</a>
+<a href="#">Hat</a>
+
+</div>
+
+<div class="footer-links">
+
+<h4>Customer Care</h4>
+
+<a href="#">Shipping & Returns</a>
+<a href="#">Wholesale</a>
+<a href="#">FAQ</a>
+<a href="#">Privacy Policy</a>
+
+</div>
+
+</div>
+
+<div class="copyright">
+© 2024 Crafted Charm. Hand-stitched with love.
+</div>
+
+</div>
+
+</footer>
+
+<script>
+function toggleMenu() {
+  const nav = document.getElementById("navLinks");
+  nav.classList.toggle("active");
+}
+</script>
+</body>
+</html>
